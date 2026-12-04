@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>SIMULATION LAB // 統合シミュレータ・ポータル</title>
+   <style>
+     :root {
+       --bg-base: #070b14;
+       --bg-panel: #0d1424;
+       --bg-panel-hover: #111c33;
+       --border-subtle: #1e293b;
+       --border-active: #38bdf8;
+       --text-main: #e2e8f0;
+       --text-muted: #94a3b8;
+       --text-dim: #64748b;
+       --accent-macro: #38bdf8;
+       --accent-meso: #f59e0b;
+       --accent-micro: #10b981;
+       --font-sans: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+       --font-mono: "Consolas", "SFMono-Regular", Menlo, monospace;
+     }
+
+     * {
+       box-sizing: border-box;
+       margin: 0;
+       padding: 0;
+     }
+
+     body {
+       min-height: 100vh;
+       background-color: var(--bg-base);
+       background-image:
+         linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+         linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+       background-size: 32px 32px;
+       color: var(--text-main);
+       font-family: var(--font-sans);
+       display: flex;
+       flex-direction: column;
+     }
+
+     .container {
+       width: 100%;
+       max-width: 1180px;
+       margin: 0 auto;
+       padding: 40px 24px 56px;
+       flex: 1;
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+     }
+
+     /* Header */
+     .lab-header {
+       border-left: 3px solid var(--border-active);
+       padding-left: 18px;
+       margin-bottom: 36px;
+     }
+
+     .lab-kicker {
+       font-family: var(--font-mono);
+       font-size: 12px;
+       letter-spacing: 0.14em;
+       color: var(--accent-macro);
+       text-transform: uppercase;
+       margin-bottom: 8px;
+     }
+
+     .lab-title {
+       font-size: clamp(24px, 3.2vw, 34px);
+       font-weight: 700;
+       letter-spacing: 0.04em;
+       color: #f8fafc;
+       margin-bottom: 10px;
+     }
+
+     .lab-subtitle {
+       font-size: 14px;
+       line-height: 1.65;
+       color: var(--text-muted);
+       max-width: 720px;
+     }
+
+     /* Grid */
+     .sim-grid {
+       display: grid;
+       grid-template-columns: repeat(3, minmax(0, 1fr));
+       gap: 20px;
+     }
+
+     @media (max-width: 960px) {
+       .sim-grid {
+         grid-template-columns: 1fr;
+       }
+     }
+
+     /* Card */
+     .sim-card {
+       position: relative;
+       background: var(--bg-panel);
+       border: 1px solid var(--border-subtle);
+       border-radius: 10px;
+       padding: 24px 22px 22px;
+       display: flex;
+       flex-direction: column;
+       transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+       overflow: hidden;
+     }
+
+     .sim-card::before {
+       content: "";
+       position: absolute;
+       top: 0;
+       left: 0;
+       right: 0;
+       height: 3px;
+       background: var(--card-accent, var(--border-active));
+       opacity: 0.85;
+     }
+
+     .sim-card:hover {
+       transform: translateY(-4px);
+       background: var(--bg-panel-hover);
+       border-color: var(--card-accent, var(--border-active));
+       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+     }
+
+     .card-top {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       margin-bottom: 14px;
+       font-family: var(--font-mono);
+       font-size: 11px;
+       letter-spacing: 0.1em;
+     }
+
+     .scale-tag {
+       color: var(--card-accent, var(--border-active));
+       font-weight: 700;
+     }
+
+     .status-tag {
+       color: var(--text-dim);
+       border: 1px solid var(--border-subtle);
+       padding: 2px 8px;
+       border-radius: 4px;
+     }
+
+     .card-title {
+       font-size: 20px;
+       font-weight: 700;
+       color: #f8fafc;
+       margin-bottom: 4px;
+       letter-spacing: 0.02em;
+     }
+
+     .card-domain {
+       font-family: var(--font-mono);
+       font-size: 12px;
+       color: var(--text-dim);
+       margin-bottom: 14px;
+     }
+
+     .card-desc {
+       font-size: 13.5px;
+       line-height: 1.7;
+       color: var(--text-muted);
+       margin-bottom: 18px;
+       flex: 1;
+     }
+
+     .spec-list {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 6px;
+       margin-bottom: 22px;
+       list-style: none;
+     }
+
+     .spec-badge {
+       font-family: var(--font-mono);
+       font-size: 11px;
+       color: var(--text-main);
+       background: rgba(15, 23, 42, 0.9);
+       border: 1px solid var(--border-subtle);
+       padding: 4px 8px;
+       border-radius: 4px;
+     }
+
+     .launch-btn {
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       text-decoration: none;
+       font-family: var(--font-mono);
+       font-size: 12.5px;
+       font-weight: 700;
+       letter-spacing: 0.08em;
+       color: #f8fafc;
+       background: rgba(15, 23, 42, 0.95);
+       border: 1px solid var(--card-accent, var(--border-active));
+       border-radius: 6px;
+       padding: 11px 14px;
+       transition: background-color 0.2s ease, color 0.2s ease;
+     }
+
+     .launch-btn:hover {
+       background: var(--card-accent, var(--border-active));
+       color: #070b14;
+     }
+
+     /* Footer */
+     .lab-footer {
+       border-top: 1px solid var(--border-subtle);
+       padding: 16px 24px;
+       font-family: var(--font-mono);
+       font-size: 11.5px;
+       color: var(--text-dim);
+       display: flex;
+       justify-content: space-between;
+       flex-wrap: wrap;
+       gap: 8px;
+     }
+   </style>
+</head>
+<body>
+   <main class="container">
+     <header class="lab-header">
+       <div class="lab-kicker">INTEGRATED SCIENCE &amp; ENGINEERING CONSOLE // 3-SCALE ARCHITECTURE</div>
+       <h1 class="lab-title">SIMULATION LAB</h1>
+       <p class="lab-subtitle">
+         宇宙の多体重力、アナログ電子回路、そして分子の化学結合。
+         マクロからミクロまで3つのスケールをリアルタイム演算と計器盤UIで探索する個人シミュレータ群。
+       </p>
+     </header>
+
+     <section id="sim-grid" class="sim-grid" aria-label="シミュレータ一覧"></section>
+   </main>
+
+   <footer class="lab-footer">
+     <span>SYSTEM STATUS: ONLINE // 3 MODULES READY</span>
+     <span>MACRO: GRAVITY / MESO: CIRCUIT / MICRO: MOLECULE</span>
+   </footer>
+
+   <script>
+     // 各SIMのタイトル・説明・リンク先（href）はここを書き換えるだけで反映されます
+     const SIM_CATALOG = [
+       {
+         scale: "SCALE 01 // MACRO",
+         status: "3D ENGINE",
+         title: "3D N-body Simulation",
+         domain: "Astrophysics / Gravitational Mechanics",
+       desc: "天体数上限なし（PC・ブラウザの演算限界まで設定可能）のリアルタイム相互重力3D宇宙シミュレータ。重心（Barycenter）・角運動量ベクトル（L-VEC）解析、自動画角追従、軌道要素HUDを搭載。",
+         specs: ["Unlimited N-body", "L-VEC / Barycenter", "Auto-Framing 3D", "Preset Console"],
+         href: "https://parioetlaforet-arch.github.io/3DNbodySimulation/",
+         accent: "#38bdf8"
+       },
+       {
+         scale: "SCALE 02 // MESO",
+         status: "60FPS SCOPE",
+         title: "BBSIM2",
+         domain: "Analog Electronics / Audio FX",
+         desc: "9V直流電源とブレッドボード上で回路を組む電子工作シミュレータ。内部裏側透過（X-Ray）、JIS/IEC記号切替、60FPSオシロスコープを備え、3ノブ・オーバードライブや非対称ゲートファズまで実装。",
+         specs: ["9V Analog Circuit", "X-Ray / JIS-IEC", "60FPS Oscilloscope", "Stage 1 - 16 FX"],
+         href: "https://parioetlaforet-arch.github.io/BBSIM2/",
+         accent: "#f59e0b"
+       },
+    {
+         scale: "SCALE 03 // MICRO",
+         status: "v1 COMPLETE",
+         title: "CHEMSIM",
+         domain: "Molecular Structure / Fixed Valence",
+         desc: "1元素＝1固定価数ルールのもとで分子構造を組み上げる化学シミュレータ。N-bodyから水平展開した3Dビューア、25元素・400分子（宝石・鉱物パック完結）の図鑑検索、ハイブリッドドリルを搭載。",
+         specs: ["25 Elements", "400 Molecules", "2D / 3D Viewer", "Fault Mode Drill"],
+         href: "https://parioetlaforet-arch.github.io/CHEMSIM/",
+         accent: "#10b981"
+       }
+     ];
+
+     const gridEl = document.getElementById("sim-grid");
+
+     gridEl.innerHTML = SIM_CATALOG.map((sim) => {
+       const badges = sim.specs
+         .map((spec) => `<li class="spec-badge">${spec}</li>`)
+         .join("");
+
+       return `
+         <article class="sim-card" style="--card-accent: ${sim.accent};">
+           <div class="card-top">
+             <span class="scale-tag">${sim.scale}</span>
+             <span class="status-tag">${sim.status}</span>
+           </div>
+           <h2 class="card-title">${sim.title}</h2>
+           <div class="card-domain">${sim.domain}</div>
+           <p class="card-desc">${sim.desc}</p>
+           <ul class="spec-list">${badges}</ul>
+           <a class="launch-btn" href="${sim.href}">
+             <span>LAUNCH MODULE</span>
+             <span>[ -&gt; ]</span>
+           </a>
+         </article>
+       `;
+     }).join("");
+   </script>
+</body>
+</html>
