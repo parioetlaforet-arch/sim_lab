@@ -82,10 +82,10 @@
        max-width: 720px;
      }
 
-     /* Grid */
+/* Grid */
      .sim-grid {
        display: grid;
-       grid-template-columns: repeat(3, minmax(0, 1fr));
+       grid-template-columns: repeat(2, minmax(0, 1fr));
        gap: 20px;
      }
 
@@ -239,9 +239,9 @@
      <section id="sim-grid" class="sim-grid" aria-label="シミュレータ一覧"></section>
    </main>
 
-   <footer class="lab-footer">
-     <span>SYSTEM STATUS: ONLINE // 3 MODULES READY</span>
-     <span>MACRO: GRAVITY / MESO: CIRCUIT / MICRO: MOLECULE</span>
+<footer class="lab-footer">
+     <span>SYSTEM STATUS: ONLINE // 4 MODULES READY</span>
+     <span>MACRO: GRAVITY / MESO: CIRCUIT / MICRO: MOLECULE / LIFE: ALIFE</span>
    </footer>
 
    <script>
@@ -273,9 +273,19 @@
          title: "CHEMSIM",
          domain: "Molecular Structure / Fixed Valence",
          desc: "1元素＝1固定価数ルールのもとで分子構造を組み上げる化学シミュレータ。N-bodyから水平展開した3Dビューア、25元素・400分子（宝石・鉱物パック完結）の図鑑検索、ハイブリッドドリルを搭載。",
-         specs: ["25 Elements", "400 Molecules", "2D / 3D Viewer", "Fault Mode Drill"],
+       specs: ["25 Elements", "400 Molecules", "2D / 3D Viewer", "Fault Mode Drill"],
          href: "https://parioetlaforet-arch.github.io/CHEMSIM/",
          accent: "#10b981"
+       },
+       {
+         scale: "SCALE 04 // LIFE",
+         status: "ALIFE ENGINE",
+         title: "CHEMSIM2",
+         domain: "Prebiotic Chemistry / 3D Artificial Life",
+         desc: "熱対流と地下熱源を備えた3D非平衡反応槽で、分子の自然創発と進化を観察する人工生命シミュレータ。499種トポロジー自動同定、全分子一斉スキャン、量子クラウド3D表示を搭載。",
+         specs: ["3D Convection Tank", "499-Mol Auto-ID", "Batch Scanner", "Quantum Cloud 3D"],
+         href: "#",
+         accent: "#a855f7"
        }
      ];
 
