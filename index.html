@@ -231,8 +231,8 @@
        <div class="lab-kicker">INTEGRATED SCIENCE &amp; ENGINEERING CONSOLE // 3-SCALE ARCHITECTURE</div>
        <h1 class="lab-title">SIMULATION LAB</h1>
        <p class="lab-subtitle">
-         宇宙の多体重力、アナログ電子回路、そして分子の化学結合。
-         マクロからミクロまで3つのスケールをリアルタイム演算と計器盤UIで探索する個人シミュレータ群。
+         宇宙の多体重力、アナログ電子回路、分子の化学結合、そして惑星着陸の剛体力学。
+         マクロからミクロまで複数のスケールをリアルタイム演算と計器盤UIで探索する個人シミュレータ群。
        </p>
      </header>
 
@@ -240,8 +240,8 @@
    </main>
 
 <footer class="lab-footer">
-     <span>SYSTEM STATUS: ONLINE // 4 MODULES READY</span>
-     <span>MACRO: GRAVITY / MESO: CIRCUIT / MICRO: MOLECULE / LIFE: ALIFE</span>
+     <span>SYSTEM STATUS: ONLINE // 5 MODULES READY</span>
+     <span>MACRO: GRAVITY / MESO: CIRCUIT / MICRO: MOLECULE / LIFE: ALIFE / LANDER: PODSIM</span>
    </footer>
 
    <script>
@@ -252,7 +252,7 @@
          status: "3D ENGINE",
          title: "3D N-body Simulation",
          domain: "Astrophysics / Gravitational Mechanics",
-       desc: "天体数上限なし（PC・ブラウザの演算限界まで設定可能）のリアルタイム相互重力3D宇宙シミュレータ。重心（Barycenter）・角運動量ベクトル（L-VEC）解析、自動画角追従、軌道要素HUDを搭載。",
+         desc: "天体数上限なし（PC・ブラウザの演算限界まで設定可能）のリアルタイム相互重力3D宇宙シミュレータ。重心（Barycenter）・角運動量ベクトル（L-VEC）解析、自動画角追従、軌道要素HUDを搭載。",
          specs: ["Unlimited N-body", "L-VEC / Barycenter", "Auto-Framing 3D", "Preset Console"],
          href: "https://parioetlaforet-arch.github.io/3DNbodySimulation/",
          accent: "#38bdf8"
@@ -267,13 +267,13 @@
          href: "https://parioetlaforet-arch.github.io/BBSIM2/",
          accent: "#f59e0b"
        },
-    {
+       {
          scale: "SCALE 03 // MICRO",
          status: "v1 COMPLETE",
          title: "CHEMSIM",
          domain: "Molecular Structure / Fixed Valence",
          desc: "1元素＝1固定価数ルールのもとで分子構造を組み上げる化学シミュレータ。N-bodyから水平展開した3Dビューア、25元素・400分子（宝石・鉱物パック完結）の図鑑検索、ハイブリッドドリルを搭載。",
-       specs: ["25 Elements", "400 Molecules", "2D / 3D Viewer", "Fault Mode Drill"],
+         specs: ["25 Elements", "400 Molecules", "2D / 3D Viewer", "Fault Mode Drill"],
          href: "https://parioetlaforet-arch.github.io/CHEMSIM/",
          accent: "#10b981"
        },
@@ -286,6 +286,16 @@
          specs: ["3D Convection Tank", "499-Mol Auto-ID", "Batch Scanner", "Quantum Cloud 3D"],
          href: "https://parioetlaforet-arch.github.io/CHEMISIM_2/",
          accent: "#a855f7"
+       },
+       {
+         scale: "SCALE 05 // LANDER",
+         status: "2D PROTOTYPE",
+         title: "PODSIM // 2D LANDER",
+         domain: "Rigid-Body Dynamics / Planetary Entry",
+         desc: "可変質量（燃料消費に伴う推力重量比・慣性モーメント変化）と剛体2D運動・風・空気抵抗・地面摩擦を扱う単一HTML/Canvas着陸ポッドシミュレータ。4惑星プリセット、レーダー高度連動ズーム、PC/スマホ/ゲームパッド統合入力、部位別衝撃判定とワイヤーフレーム飛散破壊を実装。",
+         specs: ["4 Planets Presets", "Radar Auto-Zoom", "KB/Mouse/Pad/Touch", "Part Breakup 2D"],
+         href: "https://parioetlaforet-arch.github.io/PODSIM/",
+         accent: "#f43f5e"
        }
      ];
 
